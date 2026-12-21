@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RePTP</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 46em;
+      margin: 2.5em auto;
+      padding: 0 1.2em;
+      line-height: 1.55;
+      color: #222;
+      background: #fafafa;
+    }
+    h1 { font-size: 1.8em; margin-bottom: 0.3em; color: #111; }
+    h2 { font-size: 1.35em; margin-top: 1.8em; margin-bottom: 0.5em; border-bottom: 1px solid #ddd; padding-bottom: 0.25em; }
+    h3 { font-weight: normal; color: #444; }
+    p { margin: 0.8em 0; }
+    a { color: #0366d6; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .note {
+      background: #f4f4f4;
+      border-left: 3px solid #ccc;
+      padding: 0.8em 1em;
+      margin: 1em 0;
+      font-size: 0.95em;
+    }
+    .disclaimer {
+      background: #fff3cd;
+      border: 1px solid #ffeeba;
+      border-left: 4px solid #ffc107;
+      color: #856404;
+      padding: 0.75em 1em;
+      margin: 1em 0 1.5em;
+      font-size: 0.9em;
+      line-height: 1.45;
+      border-radius: 4px;
+    }
+    .stepheader {
+      font-weight: 600;
+      color: #111;
+      margin-top: 2.2em;
+      margin-bottom: 0.6em;
+      padding: 0.45em 0.7em;
+      background: #eef3f8;
+      border-left: 4px solid #0366d6;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .bookmarklet {
+      display: inline-block;
+      padding: 0.55em 1.1em;
+      background: #0366d6;
+      color: #fff !important;
+      text-decoration: none !important;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1em;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+      cursor: grab;
+      border: 1px solid #0256b9;
+    }
+    .bookmarklet:hover {
+      background: #0256b9;
+      text-decoration: none !important;
+    }
+    .bookmarklet:active {
+      cursor: grabbing;
+      transform: translateY(1px);
+    }
+  </style>
+</head>
+<body>
+  <h1>RePTP</h1>
+  <div class="disclaimer">Disclaimer: The creator of this page is not responsible for your safety, and nothing on this page shall be construed as advice on how to perform or plan for work that has the potential to cause you physical harm or professional damages.</div>
+  <h3>Keeping your PTPs thorough and accurate and your mind fresh and sharp are all vital to safety, and RePTP is intended to be a means to that end.</h3>
+  <h3>A fusion of "Repeat" and "PTP":</h3>
+  <h3><i>A less tiring way to complete your most common PTPs</i></h3>
+  <p>For use with Instant PTP: <a href="https://iptp.sparsy.insights.amazon.dev/">https://iptp.sparsy.insights.amazon.dev/</a></p>
+  <p>(does not work for PTPs created through work orders)</p>
+
+  <h2>How to create and use a RePTP</h2>
+  <div class="note">
+    The steps below show you how to create your own custom RePTP from an iPTP that you have already completed.
+    A carefully designed RePTP could help you complete future iPTPs for that same task with less tension and mental fatigue, promoting increased awareness and safety.
+    For the safety of yourself and others, and to help ensure that we can all continue to enjoy the benefits of RePTPs, please adhere to the following:
+    <ul>
+      <li>Before creating and using a RePTP, carefully analyze your work to ensure that you are creating a RePTP that matches the unique risks involved in one of your repetitive daily routines.</li>
+      <li>When you create a RePTP, give it a name that lets you remember exactly the task it applies to and only use it for that task.</li>
+      <li>Only use a RePTP if you know all of its questions and answers by heart.</li>
+      <li>Do not share RePTPs with other people.</li>
+      <li>Do not use a RePTP created by someone else.</li>
+    </ul>
+  </div>
+
+  <p><i>This video is a conceptual overview of how the RePTP gets created under the hood and then how it is used afterward.</i></p>
+  <video controls width="736" height="416">
+    <source src="reptp-full-v2.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <h3 class="stepheader">A Script to Create a RePTP from a completed iPTP</h3>
+  <div class="note">
+    Below is a bookmarklet you can use to create a RePTP (it looks like a button and says "Create RePTP"). The bookmarklet contains a script which does the following each time it is clicked in your bookmarks bar:
+    <ul>
+      <li>extracts data from an already-completed iPTP that you have open in the active tab of your web brower</li>
+      <li>Gives you a chance to customize some settings and then create a RePTP based on the completed iPTP</li>
+      <li>Tells you how to use the RePTP</li>
+    </ul>
+    Add the bookmarklet below to your bookmarks bar, then click it while you have an already-completed iPTP open in your web browser, and follow the instructions that appear on screen. 
+  </div>
+  <p><a id="create-link" class="bookmarklet" href="#">Create RePTP</a> ← add this to your bookmarks</p>
+  <div class="note">
+    The bookmarklet above, when used properly, will provide you with a RePTP. A RePTP is also a bookmarklet, but it works in the reverse direction of bookmarklet above, inserting data into a blank iPTP instead of extracting data from a completed one.
+  </div>
+  <div class="note">
+    It's possible that at some point after creating a RePTP, the team that manages the PTP software updates the wording or order of questions and answers, which would cause your RePTP to stop functioning.
+    The break would most likely be obvious and cause some kind of alert to appear on screen letting you know that something is wrong before you have a chance to click save/complete on the iPTP. If this happens, accurately and manually complete a new iPTP for the repetative task and then create a new RePTP from the iPTP.
+  </div>
+
+
+
+
+  <script>
+    var link = document.querySelector("#create-link");
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+    });
+    link.draggable = true;
+    const CREATE_URL = new URL("./create-reptp.js", window.location.href).href;
+    const code = `var s=document.createElement("script");s.src=${JSON.stringify(CREATE_URL)}+"?t="+Date.now();document.body.appendChild(s);`;
+    document.getElementById("create-link").href = "javascript:(function(){" + code + "})()";
+  </script>
+</body>
+</html>
